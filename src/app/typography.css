@@ -1,0 +1,431 @@
+.prose {
+  color: var(--color-gray-700);
+  font-size: var(--text-sm);
+  line-height: --spacing(7);
+
+  @variant dark {
+    color: var(--color-gray-400);
+  }
+
+  * + * {
+    margin-top: --spacing(6);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    color: var(--color-gray-950);
+
+    @variant dark {
+      color: var(--color-white);
+    }
+  }
+
+  h1 {
+    font-size: var(--text-3xl);
+    line-height: var(--text-3xl--line-height);
+    letter-spacing: -0.025em;
+  }
+
+  h2 {
+    font-size: var(--text-xl);
+    line-height: --spacing(7);
+    letter-spacing: -0.025em;
+    font-weight: var(--font-weight-medium);
+    margin-top: --spacing(15);
+    margin-bottom: --spacing(8);
+    padding-bottom: --spacing(4);
+    padding-left: --spacing(5);
+    border-bottom: 1px solid --alpha(var(--color-gray-200) / 100%);
+    border-left: 4px solid transparent;
+    position: relative;
+
+    @variant dark {
+      border-bottom-color: --alpha(var(--color-white) / 10%);
+    }
+  }
+
+  /* Critical Pain section - Red/Orange accent */
+  h2.pain-section-critical {
+    border-left-color: var(--color-red-500);
+    background: --alpha(var(--color-red-50) / 30%);
+    padding-left: --spacing(5);
+    padding-top: --spacing(3);
+    padding-bottom: --spacing(3);
+    border-radius: var(--radius-md);
+    margin-left: calc(-1 * --spacing(4));
+
+    @variant dark {
+      background: --alpha(var(--color-red-950) / 20%);
+      border-left-color: var(--color-red-400);
+    }
+  }
+
+  /* High Pain section - Amber/Yellow accent */
+  h2.pain-section-high {
+    border-left-color: var(--color-amber-500);
+    background: --alpha(var(--color-amber-50) / 30%);
+    padding-left: --spacing(5);
+    padding-top: --spacing(3);
+    padding-bottom: --spacing(3);
+    border-radius: var(--radius-md);
+    margin-left: calc(-1 * --spacing(4));
+
+    @variant dark {
+      background: --alpha(var(--color-amber-950) / 20%);
+      border-left-color: var(--color-amber-400);
+    }
+  }
+
+  /* Medium Pain section - Gray accent */
+  h2.pain-section-medium {
+    border-left-color: var(--color-gray-400);
+    background: --alpha(var(--color-gray-50) / 30%);
+    padding-left: --spacing(5);
+    padding-top: --spacing(3);
+    padding-bottom: --spacing(3);
+    border-radius: var(--radius-md);
+    margin-left: calc(-1 * --spacing(4));
+
+    @variant dark {
+      background: --alpha(var(--color-gray-900) / 30%);
+      border-left-color: var(--color-gray-500);
+    }
+  }
+
+  h3 {
+    font-size: var(--text-lg);
+    line-height: --spacing(7);
+    letter-spacing: -0.025em;
+    font-weight: var(--font-weight-medium);
+    margin-top: --spacing(12);
+    margin-bottom: --spacing(4);
+    padding: --spacing(4) --spacing(5);
+    background: --alpha(var(--color-gray-50) / 50%);
+    border: 1px solid --alpha(var(--color-gray-200) / 100%);
+    border-radius: var(--radius-lg);
+    border-left: 3px solid --alpha(var(--color-gray-300) / 100%);
+    transition: all 0.2s ease;
+
+    @variant dark {
+      background: --alpha(var(--color-gray-900) / 40%);
+      border-color: --alpha(var(--color-white) / 10%);
+      border-left-color: --alpha(var(--color-white) / 15%);
+    }
+
+    @variant hover {
+      background: --alpha(var(--color-gray-100) / 60%);
+      border-color: --alpha(var(--color-gray-300) / 100%);
+      transform: translateY(-1px);
+      box-shadow: 0 2px 8px --alpha(var(--color-gray-950) / 5%);
+
+      @variant dark {
+        background: --alpha(var(--color-gray-800) / 50%);
+        border-color: --alpha(var(--color-white) / 15%);
+        box-shadow: 0 2px 8px --alpha(var(--color-black) / 30%);
+      }
+    }
+  }
+
+  h3 + p {
+    margin-top: --spacing(4);
+  }
+
+  h3 + p strong {
+    display: inline-block;
+    margin-bottom: --spacing(3);
+    font-size: var(--text-sm);
+    font-weight: var(--font-weight-semibold);
+    padding: --spacing(1.5) --spacing(3);
+    border-radius: var(--radius-full);
+    letter-spacing: 0.025em;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+  }
+
+  /* Critical Pain badges - Red/Orange */
+  h3 + p strong.pain-badge-critical {
+    background: --alpha(var(--color-red-100) / 100%);
+    color: var(--color-red-700);
+    border: 1px solid --alpha(var(--color-red-200) / 100%);
+
+    @variant dark {
+      background: --alpha(var(--color-red-900) / 40%);
+      color: var(--color-red-300);
+      border-color: --alpha(var(--color-red-700) / 50%);
+    }
+  }
+
+  /* High Pain badges - Amber/Yellow */
+  h3 + p strong.pain-badge-high {
+    background: --alpha(var(--color-amber-100) / 100%);
+    color: var(--color-amber-700);
+    border: 1px solid --alpha(var(--color-amber-200) / 100%);
+
+    @variant dark {
+      background: --alpha(var(--color-amber-900) / 40%);
+      color: var(--color-amber-300);
+      border-color: --alpha(var(--color-amber-700) / 50%);
+    }
+  }
+
+  /* Medium Pain badges - Gray */
+  h3 + p strong.pain-badge-medium {
+    background: --alpha(var(--color-gray-100) / 100%);
+    color: var(--color-gray-700);
+    border: 1px solid --alpha(var(--color-gray-200) / 100%);
+
+    @variant dark {
+      background: --alpha(var(--color-gray-800) / 40%);
+      color: var(--color-gray-400);
+      border-color: --alpha(var(--color-gray-700) / 50%);
+    }
+  }
+
+  /* Dreams & Desires section headers - style strong tags that aren't pain badges */
+  p strong:not(.pain-badge-critical):not(.pain-badge-high):not(.pain-badge-medium) {
+    display: block;
+    margin-top: --spacing(6);
+    margin-bottom: --spacing(2);
+    font-size: var(--text-sm);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-gray-600);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding-top: --spacing(2);
+    border-top: 1px solid --alpha(var(--color-gray-200) / 100%);
+    position: relative;
+    padding-left: --spacing(6);
+
+    &::before {
+      content: "→";
+      position: absolute;
+      left: 0;
+      color: var(--color-gray-400);
+      font-weight: var(--font-weight-normal);
+
+      @variant dark {
+        color: var(--color-gray-600);
+      }
+    }
+
+    @variant dark {
+      color: var(--color-gray-400);
+      border-top-color: --alpha(var(--color-white) / 10%);
+    }
+  }
+
+  /* Ensure pain badges override Dreams styling */
+  h3 + p strong.pain-badge-critical,
+  h3 + p strong.pain-badge-high,
+  h3 + p strong.pain-badge-medium {
+    display: inline-block;
+    margin-top: 0;
+    padding-top: 0;
+    border-top: none;
+    padding-left: --spacing(3);
+
+    &::before {
+      content: none;
+    }
+  }
+
+  a {
+    color: var(--color-gray-950);
+    font-weight: var(--font-weight-semibold);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-color: --alpha(var(--color-gray-950) / 25%);
+
+    @variant hover {
+      text-decoration-color: --alpha(var(--color-gray-950) / 50%);
+    }
+
+    @variant dark {
+      color: var(--color-white);
+      text-decoration-color: --alpha(var(--color-white) / 25%);
+
+      @variant hover {
+        text-decoration-color: --alpha(var(--color-white) / 50%);
+      }
+    }
+  }
+
+  ol {
+    list-style-type: decimal;
+    margin-left: --spacing(6);
+
+    li {
+      padding-left: --spacing(2.5);
+
+      &::marker {
+        color: var(--color-gray-700);
+
+        @variant dark {
+          color: var(--color-gray-400);
+        }
+      }
+    }
+  }
+
+  ul {
+    list-style-type: disc;
+    margin-left: --spacing(6);
+
+    li {
+      padding-left: --spacing(2.5);
+
+      &::marker {
+        color: var(--color-gray-300);
+
+        @variant dark {
+          color: var(--color-gray-700);
+        }
+      }
+    }
+  }
+
+  /* Style lists after h3 as quotes */
+  h3 ~ ul {
+    list-style: none;
+    margin-left: 0;
+    padding-left: --spacing(6);
+    position: relative;
+
+    li {
+      padding-left: --spacing(4);
+      padding-top: --spacing(2);
+      padding-bottom: --spacing(2);
+      font-style: italic;
+      color: var(--color-gray-600);
+      position: relative;
+      border-left: 2px solid --alpha(var(--color-gray-200) / 100%);
+      margin-left: --spacing(4);
+      margin-top: --spacing(2);
+
+      &::before {
+        content: "\201C";
+        position: absolute;
+        left: calc(-1 * --spacing(4));
+        top: --spacing(2);
+        font-size: var(--text-2xl);
+        font-family: Georgia, serif;
+        color: var(--color-gray-400);
+        line-height: 1;
+        font-style: normal;
+      }
+
+      &::marker {
+        display: none;
+      }
+
+      @variant dark {
+        color: var(--color-gray-400);
+        border-left-color: --alpha(var(--color-white) / 15%);
+
+        &::before {
+          color: var(--color-gray-600);
+        }
+      }
+    }
+  }
+
+  /* Style lists after paragraphs in Dreams & Desires sections as quotes */
+  h2 ~ p ~ ul {
+    list-style: none;
+    margin-left: 0;
+    padding-left: --spacing(6);
+    position: relative;
+
+    li {
+      padding-left: --spacing(4);
+      padding-top: --spacing(2);
+      padding-bottom: --spacing(2);
+      font-style: italic;
+      color: var(--color-gray-600);
+      position: relative;
+      border-left: 2px solid --alpha(var(--color-gray-200) / 100%);
+      margin-left: --spacing(4);
+      margin-top: --spacing(2);
+
+      &::before {
+        content: "\201C";
+        position: absolute;
+        left: calc(-1 * --spacing(4));
+        top: --spacing(2);
+        font-size: var(--text-2xl);
+        font-family: Georgia, serif;
+        color: var(--color-gray-400);
+        line-height: 1;
+        font-style: normal;
+      }
+
+      &::marker {
+        display: none;
+      }
+
+      @variant dark {
+        color: var(--color-gray-400);
+        border-left-color: --alpha(var(--color-white) / 15%);
+
+        &::before {
+          color: var(--color-gray-600);
+        }
+      }
+    }
+  }
+
+  pre {
+    border-radius: var(--radius-lg);
+    padding: --spacing(3) --spacing(4);
+    overflow-x: auto;
+
+    > code {
+      display: block;
+      font-size: var(--text-sm);
+      line-height: --spacing(5);
+      color: var(--color-white);
+    }
+
+    &::selection {
+      background-color: --alpha(var(--color-white) / 15%);
+    }
+  }
+
+  img {
+    border-radius: var(--radius-lg);
+    border: --alpha(var(--color-gray-950) / 10%) solid 1px;
+
+    @variant dark {
+      border: --alpha(var(--color-white) / 10%) solid 1px;
+    }
+  }
+
+  strong {
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-gray-950);
+
+    @variant dark {
+      color: var(--color-white);
+    }
+  }
+
+  code:where(:not(pre > code)) {
+    font-size: var(--text-sm);
+    line-height: var(--text-sm--line-height);
+    font-weight: var(--font-weight-medium);
+    color: var(--color-gray-950);
+
+    @variant dark {
+      color: var(--color-white);
+    }
+
+    &::before,
+    &::after {
+      content: "`";
+    }
+  }
+}
